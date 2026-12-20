@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CORS Verification</title>
+</head>
+<body>
+    <h2>Makro CORS Verification</h2>
+    <button onclick="testCors()">Test authenticated request</button>
+    <pre id="result">Waiting...</pre>
+
+    <script>
+        async function testCors() {
+            const output = document.getElementById('result');
+
+            try {
+                const response = await fetch(
+                    'https://business-qa.makro.co.za/makhybris/v2/makro/users/current',
+                    {
+                        method: 'GET',
+                        credentials: 'include'
+                    }
+                );
+
+                const data = await response.text();
+
+                output.textContent =
+                    'HTTP Status: ' + response.status +
+                    '\n\nResponse:\n' + data;
+
+            } catch (error) {
+                output.textContent =
+                    'Request failed:\n' + error;
+            }
+        }
+    </script>
+</body>
+</html>
